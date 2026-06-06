@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== PRIMARY SEO META ===== -->
+  <title>Probability Density Function (PDF) in Machine Learning – Complete Guide 2024</title>
+  <meta name="description" content="Master Probability Density Functions (PDF) in Machine Learning. Learn how PDFs help understand data distribution, detect skewness, identify outliers, and guide data transformations. Complete guide with examples." />
+  <meta name="keywords" content="probability density function, PDF machine learning, data distribution ML, skewness detection, outlier identification, log transformation, Box-Cox transformation, Yeo-Johnson transformation, data science, statistics for ML" />
+  <meta name="author" content="MLExplained" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mlexplained.com/pdf-in-machine-learning" />
+
+  <!-- ===== OPEN GRAPH (Social Sharing) ===== -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Probability Density Function (PDF) in Machine Learning – Complete Guide" />
+  <meta property="og:description" content="Everything you need to know about PDFs in ML: data distribution, skewness, outliers, and transformations explained with visuals." />
+  <meta property="og:url" content="https://mlexplained.com/pdf-in-machine-learning" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format" />
+  <meta property="og:site_name" content="MLExplained" />
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Probability Density Function (PDF) in Machine Learning" />
+  <meta name="twitter:description" content="Complete guide to PDFs in Machine Learning — distribution, skewness, outliers, and data transformations." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format" />
+
+  <!-- ===== STRUCTURED DATA (Schema.org) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Probability Density Function (PDF) in Machine Learning – Complete Guide 2024",
+    "description": "A comprehensive guide to understanding and applying Probability Density Functions (PDFs) in Machine Learning.",
+    "author": { "@type": "Organization", "name": "MLExplained" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MLExplained",
+      "logo": { "@type": "ImageObject", "url": "https://mlexplained.com/logo.png" }
+    },
+    "datePublished": "2024-01-01",
+    "dateModified": "2024-06-01",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mlexplained.com/pdf-in-machine-learning" },
+    "keywords": "probability density function, PDF, machine learning, data distribution, skewness, outliers",
+    "articleSection": "Machine Learning",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0d1117;
+      --ink-soft: #24292f;
+      --ink-mute: #57606a;
+      --paper: #fffef9;
+      --paper-warm: #f6f4ee;
+      --accent: #c0392b;
+      --accent-gold: #d4a017;
+      --accent-teal: #0a7c6e;
+      --accent-blue: #1a56a0;
+      --border: #e0ddd5;
+      --shadow: rgba(13,17,23,0.08);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,254,249,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1rem, 5vw, 4rem);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-mute);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: clamp(3rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px; height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    h1.hero-title em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+    h1.hero-title em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      line-height: 1.8;
+    }
+
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid;
+      letter-spacing: 0.05em;
+    }
+    .tag-red { border-color: var(--accent); color: var(--accent); background: rgba(192,57,43,0.06); }
+    .tag-teal { border-color: var(--accent-teal); color: var(--accent-teal); background: rgba(10,124,110,0.06); }
+    .tag-blue { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(26,86,160,0.06); }
+    .tag-gold { border-color: var(--accent-gold); color: #8a6a00; background: rgba(212,160,23,0.06); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px var(--shadow), 0 0 0 1px var(--border);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,57,43,0.15) 0%, transparent 60%);
+    }
+    .hero-stat-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: rgba(255,254,249,0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+    }
+    .hero-stat-badge strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-family: var(--font-display);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── WHAT IS PDF SECTION ── */
+    .section {
+      padding: clamp(3rem, 6vw, 6rem) clamp(1rem, 5vw, 4rem);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 1rem;
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── PDF FORMULA BLOCK ── */
+    .formula-block {
+      background: var(--ink);
+      color: #e8e3d7;
+      border-radius: 14px;
+      padding: 2.5rem;
+      margin: 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .formula-block::before {
+      content: 'FORMULA';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+    }
+    .formula-block h3 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .formula-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      color: #fff;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .formula-note {
+      font-size: 0.85rem;
+      color: rgba(232,227,215,0.7);
+      line-height: 1.6;
+    }
+    .formula-props {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .formula-prop {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+    }
+    .formula-prop .prop-key {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+    .formula-prop .prop-val {
+      font-size: 0.82rem;
+      color: rgba(232,227,215,0.85);
+    }
+
+    /* ── PDF CURVE VISUAL (pure CSS SVG) ── */
+    .curve-container {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .curve-container svg { max-width: 100%; height: auto; }
+
+    /* ── IMPORTANCE CARDS ── */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .imp-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 24px var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .imp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(13,17,23,0.12);
+    }
+    .imp-card-img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .imp-card-body { padding: 1.5rem; flex: 1; }
+    .imp-card-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .imp-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      line-height: 1.25;
+    }
+    .imp-card p {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .imp-card-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--paper-warm);
+    }
+    .key-insight {
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      font-style: italic;
+    }
+    .key-insight strong { color: var(--ink-soft); font-style: normal; }
+
+    /* ── DEEP DIVE SECTIONS ── */
+    .deep-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 5vw, 4rem);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .deep-section.reverse { direction: rtl; }
+    .deep-section.reverse > * { direction: ltr; }
+
+    .deep-section-img {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px var(--shadow);
+      position: relative;
+    }
+    .deep-section-img img {
+      width: 100%; height: 340px;
+      object-fit: cover; display: block;
+    }
+    .img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(13,17,23,0.7));
+      color: rgba(255,255,255,0.85);
+      font-size: 0.72rem;
+      padding: 1.5rem 1rem 0.8rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .deep-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .deep-content p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    /* ── BULLET PILLS ── */
+    .pill-list { list-style: none; margin: 1.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .pill-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    .pill-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ── SKEWNESS VISUAL ── */
+    .skew-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .skew-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .skew-card svg { margin-bottom: 0.8rem; }
+    .skew-card h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .skew-card p { font-size: 0.75rem; color: var(--ink-mute); line-height: 1.5; }
+
+    /* ── TRANSFORMATION SECTION ── */
+    .transform-strip {
+      background: var(--ink);
+      color: #e8e3d7;
+      padding: clamp(3rem, 6vw, 6rem) clamp(1rem, 5vw, 4rem);
+    }
+    .transform-strip-inner { max-width: 1200px; margin: 0 auto; }
+    .transform-strip .section-label { color: rgba(212,160,23,0.8); }
+    .transform-strip h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.025em;
+    }
+    .transform-strip p {
+      color: rgba(232,227,215,0.7);
+      max-width: 680px;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .transform-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .transform-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .transform-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(212,160,23,0.4);
+    }
+    .transform-icon {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .transform-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .transform-card p {
+      font-size: 0.82rem;
+      color: rgba(232,227,215,0.6);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .transform-card .formula-inline {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      margin-top: 0.8rem;
+      background: rgba(212,160,23,0.1);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* ── SEPARATOR ── */
+    .sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 clamp(1rem, 5vw, 4rem);
+    }
+
+    /* ── APPLICATIONS SECTION ── */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .app-item {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+    }
+    .app-item.c1::before { background: var(--accent); }
+    .app-item.c2::before { background: var(--accent-teal); }
+    .app-item.c3::before { background: var(--accent-blue); }
+    .app-item.c4::before { background: var(--accent-gold); }
+    .app-item.c5::before { background: #7c3aed; }
+    .app-item.c6::before { background: #0891b2; }
+    .app-item h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+    .app-item p { font-size: 0.8rem; color: var(--ink-mute); line-height: 1.55; }
+
+    /* ── CALLOUT BOX ── */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(192,57,43,0.04);
+      border-radius: 0 10px 10px 0;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout p { font-size: 0.9rem; color: var(--ink-soft); margin: 0; line-height: 1.7; }
+    .callout strong { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(232,227,215,0.6);
+      padding: 3rem clamp(1rem, 5vw, 4rem);
+      text-align: center;
+    }
+    footer .footer-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.82rem; line-height: 1.6; max-width: 540px; margin: 0 auto 1rem; }
+    footer .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    footer .footer-links a {
+      color: rgba(232,227,215,0.5);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--accent-gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-visual { order: -1; }
+      .hero-visual img { height: 260px; }
+      .deep-section { grid-template-columns: 1fr; gap: 2rem; }
+      .deep-section.reverse { direction: ltr; }
+      .skew-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════ -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" aria-label="MLExplained home">MLExplained</a>
+    <ul class="nav-links">
+      <li><a href="#what-is-pdf">What is PDF</a></li>
+      <li><a href="#importance">Importance</a></li>
+      <li><a href="#skewness">Skewness</a></li>
+      <li><a href="#outliers">Outliers</a></li>
+      <li><a href="#transformations">Transformations</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<header>
+  <div class="hero">
+    <div class="hero-text fade-up">
+      <div class="hero-eyebrow">Machine Learning · Statistics · Data Science</div>
+      <h1 class="hero-title">
+        Probability<br><em>Density</em><br>Functions in ML
+      </h1>
+      <p class="hero-desc">
+        A complete guide to understanding, applying, and mastering PDFs — the statistical backbone of every great machine learning model. From data distribution to advanced transformations.
+      </p>
+      <div class="hero-tags">
+        <span class="tag tag-red">Data Distribution</span>
+        <span class="tag tag-teal">Skewness Detection</span>
+        <span class="tag tag-blue">Outlier Identification</span>
+        <span class="tag tag-gold">Data Transformation</span>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up" style="transition-delay:0.2s">
+      <img
+        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&auto=format&fit=crop"
+        alt="Data visualization and statistics representing probability density functions in machine learning"
+        loading="eager"
+        width="800" height="420"
+      />
+      <div class="hero-visual-overlay"></div>
+      <div class="hero-stat-badge">
+        <strong>f(x)</strong>
+        Probability Density Function
+      </div>
+    </div>
+  </div>
+</header>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     WHAT IS PDF
+═══════════════════════════════════════════════ -->
+<section id="what-is-pdf" aria-labelledby="pdf-title">
+  <div class="section fade-up">
+    <div class="section-label">01 — Foundation</div>
+    <h2 class="section-title" id="pdf-title">What is a Probability Density Function?</h2>
+    <div class="divider"></div>
+
+    <p style="max-width:780px;color:var(--ink-soft);font-size:1rem;line-height:1.85;margin-bottom:1.5rem;">
+      A <strong>Probability Density Function (PDF)</strong> is a statistical function that describes the likelihood of a continuous random variable taking on a given value. Unlike discrete probability distributions, PDFs deal with <em>continuous data</em> — where the probability at any exact point is zero, but the area under the curve between two values gives the probability of the variable falling within that range.
+    </p>
+
+    <div class="callout">
+      <p><strong>Key Intuition:</strong> Think of the PDF as a "shape of your data." A tall narrow peak means most values cluster tightly. A wide flat curve means values are spread out. The total area under any PDF always equals 1 (100% probability).</p>
+    </div>
+
+    <!-- FORMULA BLOCK -->
+    <div class="formula-block fade-up">
+      <h3>CORE DEFINITION</h3>
+      <div class="formula-main">P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</div>
+      <p class="formula-note">
+        The probability that a random variable X falls between values a and b equals the integral (area under the curve) of the PDF f(x) from a to b.
+      </p>
+      <div class="formula-props">
+        <div class="formula-prop">
+          <div class="prop-key">Property 1</div>
+          <div class="prop-val">f(x) ≥ 0 for all x (non-negative)</div>
+        </div>
+        <div class="formula-prop">
+          <div class="prop-key">Property 2</div>
+          <div class="prop-val">∫₋∞^∞ f(x) dx = 1 (total area = 1)</div>
+        </div>
+        <div class="formula-prop">
+          <div class="prop-key">Normal PDF</div>
+          <div class="prop-val">f(x) = (1/σ√2π) · e^(-½((x-μ)/σ)²)</div>
+        </div>
+        <div class="formula-prop">
+          <div class="prop-key">Uniform PDF</div>
+          <div class="prop-val">f(x) = 1/(b-a) for a ≤ x ≤ b</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BELL CURVE SVG -->
+    <div class="curve-container fade-up">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normal distribution bell curve showing PDF shape">
+        <defs>
+          <linearGradient id="bellGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c0392b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#c0392b" stop-opacity="0.03"/>
+          </linearGradient>
+          <linearGradient id="sigmaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a56a0" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#1a56a0" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <!-- X axis -->
+        <line x1="40" y1="220" x2="660" y2="220" stroke="#c8c4bc" stroke-width="1.5"/>
+        <!-- Y axis -->
+        <line x1="40" y1="20" x2="40" y2="225" stroke="#c8c4bc" stroke-width="1.5"/>
+        <!-- ±1σ shaded region -->
+        <path d="M 230 220 C 270 220 290 40 350 30 C 410 40 430 220 470 220 Z" fill="url(#sigmaGrad)"/>
+        <!-- Bell curve fill -->
+        <path d="M 60 218 C 100 217 150 215 200 200 C 240 185 290 60 350 30 C 410 60 460 185 500 200 C 550 215 600 217 640 218 L 640 220 L 60 220 Z" fill="url(#bellGrad)"/>
+        <!-- Bell curve stroke -->
+        <path d="M 60 218 C 100 217 150 215 200 200 C 240 185 290 60 350 30 C 410 60 460 185 500 200 C 550 215 600 217 640 218" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Mean line -->
+        <line x1="350" y1="30" x2="350" y2="220" stroke="#c0392b" stroke-width="1" stroke-dasharray="5,4"/>
+        <!-- ±1σ lines -->
+        <line x1="232" y1="85" x2="232" y2="220" stroke="#1a56a0" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="468" y1="85" x2="468" y2="220" stroke="#1a56a0" stroke-width="1" stroke-dasharray="4,4"/>
+        <!-- Labels -->
+        <text x="350" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#57606a">μ (mean)</text>
+        <text x="232" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#1a56a0">μ−σ</text>
+        <text x="468" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#1a56a0">μ+σ</text>
+        <text x="80" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#57606a">μ−3σ</text>
+        <text x="620" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#57606a">μ+3σ</text>
+        <!-- Y label -->
+        <text x="20" y="130" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#57606a" transform="rotate(-90,20,130)">f(x)</text>
+        <!-- 68% label -->
+        <text x="350" y="160" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#1a56a0">68.27%</text>
+        <!-- Title -->
+        <text x="350" y="15" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="13" fill="#0d1117" font-weight="700">Normal Distribution — PDF Curve</text>
+      </svg>
+      <p style="font-size:0.75rem;color:var(--ink-mute);margin-top:0.5rem;font-family:var(--font-mono);">
+        The classic bell curve: 68.27% of data falls within ±1 standard deviation of the mean
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     IMPORTANCE IN ML — OVERVIEW CARDS
+═══════════════════════════════════════════════ -->
+<section id="importance" aria-labelledby="importance-title">
+  <div class="section fade-up">
+    <div class="section-label">02 — Why It Matters</div>
+    <h2 class="section-title" id="importance-title">Why PDF is Critical in Machine Learning</h2>
+    <div class="divider"></div>
+    <p style="max-width:720px;color:var(--ink-soft);font-size:0.95rem;line-height:1.8;margin-bottom:0.5rem;">
+      The PDF is not just a theoretical concept — it's a hands-on diagnostic tool that ML practitioners use daily to inspect datasets, validate assumptions, and decide which algorithms or preprocessing steps to apply.
+    </p>
+
+    <div class="importance-grid">
+      <!-- Card 1 -->
+      <article class="imp-card fade-up">
+        <img
+          class="imp-card-img"
+          src="https://images.unsplash.com/photo-1599658880436-c61792e70672?w=600&q=80&auto=format&fit=crop"
+          alt="Data distribution visualization for machine learning analysis"
+          loading="lazy" width="600" height="180"
+        />
+        <div class="imp-card-body">
+          <div class="imp-card-num">01 — UNDERSTANDING DATA</div>
+          <h3>Understanding Data Distribution</h3>
+          <p>A PDF reveals <em>where observations are concentrated</em>. For example, if a rainfall PDF has a high peak around 20mm, it tells us that rainfall values near 20mm occur most frequently in the dataset.</p>
+          <p style="margin-top:0.8rem;">Using PDFs, we can identify:</p>
+          <ul class="pill-list">
+            <li>Common values (the peaks)</li>
+            <li>Rare values (the long tails)</li>
+            <li>Regions with high or low data concentration</li>
+          </ul>
+        </div>
+        <div class="imp-card-footer">
+          <p class="key-insight"><strong>Why it matters:</strong> Understanding the nature of a dataset before building a model is essential — it guides every preprocessing and algorithm choice.</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="imp-card fade-up" style="transition-delay:0.1s">
+        <img
+          class="imp-card-img"
+          src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&q=80&auto=format&fit=crop"
+          alt="Statistical skewness detection in data science workflows"
+          loading="lazy" width="600" height="180"
+        />
+        <div class="imp-card-body">
+          <div class="imp-card-num">02 — SHAPE ANALYSIS</div>
+          <h3>Detecting Skewness</h3>
+          <p>A PDF makes skewness <em>visually obvious</em>. A symmetric bell shape signals normally distributed data, while a lopsided curve indicates positive or negative skew.</p>
+          <p style="margin-top:0.8rem;">Understanding skewness is important because:</p>
+          <ul class="pill-list">
+            <li>Some algorithms assume symmetric data (e.g., linear regression)</li>
+            <li>Statistical methods perform better when data is symmetric</li>
+            <li>Skewness can bias model predictions</li>
+          </ul>
+        </div>
+        <div class="imp-card-footer">
+          <p class="key-insight"><strong>Why it matters:</strong> Detecting skewness early allows you to apply the right transformation before training, improving model accuracy.</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="imp-card fade-up" style="transition-delay:0.2s">
+        <img
+          class="imp-card-img"
+          src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600&q=80&auto=format&fit=crop"
+          alt="Outlier detection in machine learning datasets"
+          loading="lazy" width="600" height="180"
+        />
+        <div class="imp-card-body">
+          <div class="imp-card-num">03 — ANOMALY DETECTION</div>
+          <h3>Identifying Outliers</h3>
+          <p>Outliers are observations that fall in regions where the PDF value is <em>very low</em> — far out in the tails of the distribution. A PDF curve makes these extreme values immediately visible.</p>
+          <p style="margin-top:0.8rem;">Unaddressed outliers can:</p>
+          <ul class="pill-list">
+            <li>Influence model training negatively</li>
+            <li>Increase prediction errors significantly</li>
+            <li>Distort statistical summaries (like the mean)</li>
+          </ul>
+        </div>
+        <div class="imp-card-footer">
+          <p class="key-insight"><strong>Why it matters:</strong> A single extreme outlier can pull a regression line entirely off course, degrading the model for all predictions.</p>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="imp-card fade-up" style="transition-delay:0.3s">
+        <img
+          class="imp-card-img"
+          src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80&auto=format&fit=crop"
+          alt="Data transformation techniques including log and Box-Cox transformations"
+          loading="lazy" width="600" height="180"
+        />
+        <div class="imp-card-body">
+          <div class="imp-card-num">04 — PREPROCESSING</div>
+          <h3>Understanding Data Transformation</h3>
+          <p>For highly skewed data, transformations can change the shape of the distribution, making it more symmetric and suitable for ML algorithms that assume normality.</p>
+          <p style="margin-top:0.8rem;">By comparing PDFs before and after transformation, we can see whether the data has become more symmetric and algorithmically sound.</p>
+        </div>
+        <div class="imp-card-footer">
+          <p class="key-insight"><strong>Why it matters:</strong> Transforming data to near-normality can boost model performance across many standard ML algorithms.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     DEEP DIVE: DATA DISTRIBUTION
+═══════════════════════════════════════════════ -->
+<section id="distribution" aria-labelledby="dist-title">
+  <div class="deep-section fade-up">
+    <div class="deep-section-img">
+      <img
+        src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=700&q=80&auto=format&fit=crop"
+        alt="Histogram showing data distribution concentration in machine learning"
+        loading="lazy" width="700" height="340"
+      />
+      <div class="img-caption">Histogram revealing the underlying PDF of a dataset</div>
+    </div>
+    <div class="deep-content">
+      <div class="section-label">Deep Dive — 01</div>
+      <h2 id="dist-title">Reading a PDF: What the Shape Tells You</h2>
+      <div class="divider"></div>
+      <p>When you plot a PDF over your data (or a histogram approximation of it), the shape communicates rich information about the data generating process.</p>
+      <p>A <strong>sharp peak</strong> (leptokurtic) means low variance — most values cluster around a central point. A <strong>flat, wide curve</strong> (platykurtic) signals high variance with no dominant value. <strong>Multiple peaks</strong> (multimodal) may indicate the data comes from multiple populations mixed together.</p>
+      <div class="callout">
+        <p><strong>Rainfall Example:</strong> If a rainfall PDF has a high peak near 20mm, it means values around 20mm are very common. The long right tail tells us that 100mm+ downpours are rare but do occur — these are the potential outliers.</p>
+      </div>
+      <ul class="pill-list">
+        <li>Unimodal symmetric → Normal distribution (Gaussian)</li>
+        <li>Right-skewed peak → Log-normal, exponential distributions</li>
+        <li>Left-skewed peak → Beta distribution (capped maximum)</li>
+        <li>Bimodal curve → Mixture of two populations</li>
+        <li>Uniform flat shape → Equal likelihood across a range</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     DEEP DIVE: SKEWNESS
+═══════════════════════════════════════════════ -->
+<section id="skewness" aria-labelledby="skew-title">
+  <div class="section fade-up">
+    <div class="section-label">Deep Dive — 02</div>
+    <h2 class="section-title" id="skew-title">Detecting Skewness with PDF</h2>
+    <div class="divider"></div>
+    <p style="max-width:760px;color:var(--ink-soft);font-size:0.95rem;line-height:1.8;margin-bottom:2rem;">
+      Skewness measures the asymmetry of a distribution. While the skewness coefficient gives you a number, the PDF gives you the <em>visual story</em> — immediately showing you which direction the tail extends and how severe the asymmetry is.
+    </p>
+
+    <div class="skew-grid">
+      <!-- Negative skew -->
+      <div class="skew-card">
+        <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg" width="180" height="100">
+          <path d="M 20 90 C 40 88 70 85 90 40 C 110 10 140 75 160 88 L 160 90 L 20 90 Z" fill="rgba(10,124,110,0.15)"/>
+          <path d="M 20 90 C 40 88 70 85 90 40 C 110 10 140 75 160 88" fill="none" stroke="#0a7c6e" stroke-width="2.5"/>
+          <line x1="20" y1="90" x2="160" y2="90" stroke="#c8c4bc" stroke-width="1"/>
+        </svg>
+        <h4>Negative Skew</h4>
+        <p>Long tail on the left. Mean &lt; Median &lt; Mode. Common in test scores with ceilings.</p>
+      </div>
+      <!-- Symmetric -->
+      <div class="skew-card">
+        <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg" width="180" height="100">
+          <path d="M 20 90 C 50 88 70 80 90 15 C 110 80 130 88 160 90 L 160 90 L 20 90 Z" fill="rgba(192,57,43,0.15)"/>
+          <path d="M 20 90 C 50 88 70 80 90 15 C 110 80 130 88 160 90" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+          <line x1="20" y1="90" x2="160" y2="90" stroke="#c8c4bc" stroke-width="1"/>
+          <line x1="90" y1="15" x2="90" y2="90" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,3"/>
+        </svg>
+        <h4>Symmetric (Normal)</h4>
+        <p>Perfect bell shape. Mean = Median = Mode. Ideal for most ML algorithms.</p>
+      </div>
+      <!-- Positive skew -->
+      <div class="skew-card">
+        <svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg" width="180" height="100">
+          <path d="M 20 88 C 40 75 60 10 80 40 C 100 85 130 88 160 90 L 160 90 L 20 88 Z" fill="rgba(26,86,160,0.15)"/>
+          <path d="M 20 88 C 40 75 60 10 80 40 C 100 85 130 88 160 90" fill="none" stroke="#1a56a0" stroke-width="2.5"/>
+          <line x1="20" y1="90" x2="160" y2="90" stroke="#c8c4bc" stroke-width="1"/>
+        </svg>
+        <h4>Positive Skew</h4>
+        <p>Long tail on the right. Mean &gt; Median &gt; Mode. Common in income, house prices.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2rem;">
+      <p>Many powerful ML algorithms — including <strong>Linear Regression, LDA, and Naive Bayes</strong> — assume the input data is normally distributed. When PDFs reveal high skewness, it's a signal to apply transformations before training.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     DEEP DIVE: OUTLIERS
+═══════════════════════════════════════════════ -->
+<section id="outliers" aria-labelledby="outlier-title">
+  <div class="deep-section reverse fade-up">
+    <div class="deep-section-img">
+      <img
+        src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=700&q=80&auto=format&fit=crop"
+        alt="Outlier data points visible in probability density function tails"
+        loading="lazy" width="700" height="340"
+      />
+      <div class="img-caption">Outliers live in the low-probability tails of the PDF</div>
+    </div>
+    <div class="deep-content">
+      <div class="section-label">Deep Dive — 03</div>
+      <h2 id="outlier-title">Identifying Outliers via PDF Tails</h2>
+      <div class="divider"></div>
+      <p>Outliers are data points that fall in regions where the PDF assigns very low probability. Visually, they appear in the extreme tails of the distribution curve — far from the central bulk of the data.</p>
+      <p>The PDF helps you set a principled threshold: data below the 1st or above the 99th percentile (areas where f(x) is near zero) are candidates for outlier investigation.</p>
+
+      <!-- OUTLIER IMPACT SVG -->
+      <svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;margin:1.5rem 0;" role="img" aria-label="Chart showing outlier impact on regression">
+        <text x="0" y="12" font-family="'JetBrains Mono',monospace" font-size="9" fill="#57606a">OUTLIER IMPACT ON MODEL</text>
+        <!-- Points without outlier -->
+        <circle cx="50" cy="90" r="4" fill="#0a7c6e" opacity="0.7"/>
+        <circle cx="90" cy="75" r="4" fill="#0a7c6e" opacity="0.7"/>
+        <circle cx="130" cy="60" r="4" fill="#0a7c6e" opacity="0.7"/>
+        <circle cx="170" cy="50" r="4" fill="#0a7c6e" opacity="0.7"/>
+        <circle cx="210" cy="38" r="4" fill="#0a7c6e" opacity="0.7"/>
+        <!-- Good fit line -->
+        <line x1="30" y1="100" x2="230" y2="30" stroke="#0a7c6e" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <!-- Outlier point -->
+        <circle cx="310" cy="110" r="5" fill="#c0392b"/>
+        <text x="316" y="108" font-family="'JetBrains Mono',monospace" font-size="8" fill="#c0392b">OUTLIER</text>
+        <!-- Skewed fit line -->
+        <line x1="30" y1="90" x2="330" y2="95" stroke="#c0392b" stroke-width="1.5"/>
+        <!-- Legend -->
+        <line x1="0" y1="115" x2="20" y2="115" stroke="#0a7c6e" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="24" y="118" font-family="'JetBrains Mono',monospace" font-size="8" fill="#57606a">True trend</text>
+        <line x1="100" y1="115" x2="120" y2="115" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="124" y="118" font-family="'JetBrains Mono',monospace" font-size="8" fill="#57606a">With outlier</text>
+      </svg>
+
+      <ul class="pill-list">
+        <li>Outliers inflate residuals in regression models</li>
+        <li>They increase prediction errors on clean data</li>
+        <li>They distort the mean, std dev, and covariance</li>
+        <li>PDF tail inspection guides the outlier threshold</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRANSFORMATIONS (DARK STRIP)
+═══════════════════════════════════════════════ -->
+<div class="transform-strip" id="transformations">
+  <div class="transform-strip-inner fade-up">
+    <div class="section-label">04 — Preprocessing Toolkit</div>
+    <h2>Data Transformations to Fix Skewed PDFs</h2>
+    <p>
+      For highly skewed data, the right transformation can shift the PDF shape toward symmetry — enabling algorithms that assume normality to perform significantly better. By comparing PDFs before and after transformation, we can verify whether the data has become more symmetric.
+    </p>
+
+    <div class="transform-cards">
+      <div class="transform-card">
+        <span class="transform-icon">ln(x)</span>
+        <h3>Log Transformation</h3>
+        <p>Compresses large values and expands small ones. Ideal for right-skewed data like income, population counts, or prices.</p>
+        <span class="formula-inline">x_new = log(x)</span>
+      </div>
+
+      <div class="transform-card">
+        <span class="transform-icon">λ</span>
+        <h3>Box-Cox Transformation</h3>
+        <p>A family of power transformations parameterized by λ. Finds the optimal λ to make data as normal as possible.</p>
+        <span class="formula-inline">y = (xᵏ − 1)/λ  (λ≠0)</span>
+      </div>
+
+      <div class="transform-card">
+        <span class="transform-icon">ψ(x)</span>
+        <h3>Yeo-Johnson Transformation</h3>
+        <p>An extension of Box-Cox that also handles zero and negative values — more flexible for real-world datasets.</p>
+        <span class="formula-inline">Works for x ∈ ℝ</span>
+      </div>
+
+      <div class="transform-card">
+        <span class="transform-icon">√x</span>
+        <h3>Square Root Transform</h3>
+        <p>A milder version of the log transform. Useful for count data and moderate right skewness.</p>
+        <span class="formula-inline">x_new = √x</span>
+      </div>
+    </div>
+
+    <!-- BEFORE/AFTER COMPARISON SVG -->
+    <div style="margin-top:2.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.8rem;">
+      <p style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;color:rgba(212,160,23,0.8);margin-bottom:1.2rem;">PDF BEFORE vs. AFTER LOG TRANSFORMATION</p>
+      <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;" role="img" aria-label="Comparison of PDF before and after log transformation showing normalization">
+        <!-- BEFORE panel -->
+        <text x="160" y="14" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="rgba(232,227,215,0.5)">BEFORE (Right-Skewed)</text>
+        <line x1="20" y1="140" x2="300" y2="140" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <path d="M 25 138 C 35 100 50 30 70 25 C 90 30 120 100 160 130 C 200 138 260 140 295 140 L 295 140 L 25 140 Z" fill="rgba(192,57,43,0.2)"/>
+        <path d="M 25 138 C 35 100 50 30 70 25 C 90 30 120 100 160 130 C 200 138 260 140 295 140" fill="none" stroke="#c0392b" stroke-width="2"/>
+        <!-- AFTER panel -->
+        <text x="480" y="14" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="rgba(232,227,215,0.5)">AFTER (Log Transform — Near Normal)</text>
+        <line x1="340" y1="140" x2="620" y2="140" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <path d="M 345 138 C 375 136 400 120 440 25 C 480 120 510 135 545 138 C 570 139 600 140 615 140 L 615 140 L 345 140 Z" fill="rgba(10,124,110,0.2)"/>
+        <path d="M 345 138 C 375 136 400 120 440 25 C 480 120 510 135 545 138 C 570 139 600 140 615 140" fill="none" stroke="#0a7c6e" stroke-width="2"/>
+        <!-- Arrow -->
+        <line x1="305" y1="75" x2="330" y2="75" stroke="rgba(212,160,23,0.7)" stroke-width="2" marker-end="url(#arr)"/>
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="rgba(212,160,23,0.7)"/>
+          </marker>
+        </defs>
+        <text x="317" y="70" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(212,160,23,0.7)">log</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     APPLICATIONS IN ML
+═══════════════════════════════════════════════ -->
+<section id="applications" aria-labelledby="app-title">
+  <div class="section fade-up">
+    <div class="section-label">05 — Real-World Usage</div>
+    <h2 class="section-title" id="app-title">Where PDFs Appear in Machine Learning</h2>
+    <div class="divider"></div>
+    <p style="max-width:720px;color:var(--ink-soft);font-size:0.95rem;line-height:1.8;">
+      PDFs aren't just a preprocessing tool — they're foundational to many core ML algorithms and workflows.
+    </p>
+    <div class="app-grid">
+      <div class="app-item c1">
+        <h4>Naive Bayes Classifier</h4>
+        <p>Directly models class-conditional PDFs to compute posterior probabilities for classification.</p>
+      </div>
+      <div class="app-item c2">
+        <h4>Gaussian Mixture Models</h4>
+        <p>Represent data as a mixture of Gaussian PDFs, used for clustering and density estimation.</p>
+      </div>
+      <div class="app-item c3">
+        <h4>Anomaly Detection</h4>
+        <p>Points with very low PDF values (below a threshold) are flagged as anomalies or outliers.</p>
+      </div>
+      <div class="app-item c4">
+        <h4>Feature Engineering</h4>
+        <p>PDF shapes guide binning strategies, encoding choices, and the need for normalization.</p>
+      </div>
+      <div class="app-item c5">
+        <h4>Variational Autoencoders</h4>
+        <p>VAEs learn latent PDFs (typically Gaussian) to generate new data samples.</p>
+      </div>
+      <div class="app-item c6">
+        <h4>Bayesian Inference</h4>
+        <p>Prior and posterior beliefs about model parameters are expressed as PDFs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- ═══════════════════════════════════════════════
+     QUICK REFERENCE
+═══════════════════════════════════════════════ -->
+<section aria-labelledby="ref-title">
+  <div class="section fade-up">
+    <div class="section-label">06 — Quick Reference</div>
+    <h2 class="section-title" id="ref-title">PDF in ML: Summary Table</h2>
+    <div class="divider"></div>
+
+    <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-top:1.5rem;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead>
+          <tr style="background:var(--ink);color:#e8e3d7;">
+            <th style="padding:1rem 1.2rem;text-align:left;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;font-weight:500;">USE CASE</th>
+            <th style="padding:1rem 1.2rem;text-align:left;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;font-weight:500;">WHAT PDF REVEALS</th>
+            <th style="padding:1rem 1.2rem;text-align:left;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;font-weight:500;">ML ACTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.9rem 1.2rem;font-weight:500;color:var(--ink);">Data Distribution</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--ink-soft);">Where data concentrates, common vs. rare values</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--accent-teal);">Choose appropriate algorithm, set expectations</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--paper-warm);">
+            <td style="padding:0.9rem 1.2rem;font-weight:500;color:var(--ink);">Skewness Detection</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--ink-soft);">Asymmetry direction and magnitude</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--accent-teal);">Apply log/Box-Cox/Yeo-Johnson transformation</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.9rem 1.2rem;font-weight:500;color:var(--ink);">Outlier Identification</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--ink-soft);">Extreme-tail low-probability observations</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--accent-teal);">Remove, cap, or investigate outliers</td>
+          </tr>
+          <tr style="background:var(--paper-warm);">
+            <td style="padding:0.9rem 1.2rem;font-weight:500;color:var(--ink);">Data Transformation</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--ink-soft);">Before/after shape comparison for normality</td>
+            <td style="padding:0.9rem 1.2rem;color:var(--accent-teal);">Confirm transformation achieved symmetry</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <p class="footer-title">MLExplained</p>
+  <p>
+    Mastering statistics for machine learning — from probability density functions to advanced model evaluation. Built for students, practitioners, and researchers.
+  </p>
+  <div class="footer-links">
+    <a href="#what-is-pdf">What is PDF</a>
+    <a href="#importance">Importance in ML</a>
+    <a href="#skewness">Skewness</a>
+    <a href="#outliers">Outliers</a>
+    <a href="#transformations">Transformations</a>
+    <a href="#applications">Applications</a>
+  </div>
+  <p style="margin-top:2rem;font-size:0.7rem;opacity:0.4;">
+    © 2024 MLExplained · Probability Density Functions in Machine Learning · All rights reserved
+  </p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     SCROLL ANIMATION JS
+═══════════════════════════════════════════════ -->
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    }),
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Graceful image fallback — if any Unsplash image fails, replace with a themed SVG placeholder
+  document.querySelectorAll('img').forEach(img => {
+    img.onerror = function() {
+      const w = this.width || 600;
+      const h = this.height || 300;
+      const alt = encodeURIComponent(this.alt || 'Image');
+      this.src = `https://placehold.co/${w}x${h}/0d1117/e8e3d7?text=${alt}&font=playfair-display`;
+      this.onerror = null;
+    };
+  });
+</script>
+
+</body>
+</html>
